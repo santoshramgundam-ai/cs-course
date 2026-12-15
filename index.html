@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Science Made Easy - Class 9 Course</title>
+<meta name="claude:search" content="A friendly self-paced computer science course for a 9th standard student with 20 short lessons in simple English. Each lesson has explanations, runnable Python code in the browser, small interactive toys (binary bits, sorting, logic gates, HTML preview) and a quiz. Progress is saved in the browser. Similar to a mini CSverse or a school coding course.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2233;--mute:#5d6680;--line:#e3e6f0;--brand:#5b4bff;--brand2:#8a3ffc;--ok:#12a150;--bad:#d93f3f;--code:#0f1424;--codeink:#e8ecff;--soft:#eeeaff}
+@media (prefers-color-scheme:dark){:root{--bg:#10131d;--card:#181c2a;--ink:#eef0f8;--mute:#a0a8c4;--line:#2a3045;--brand:#8b80ff;--brand2:#b07cff;--soft:#242a45;--code:#0a0d16}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.65}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px}
+header h1{font-size:19px;margin:0;flex:1}
+header h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#menuBtn{display:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 12px;font-size:16px;cursor:pointer}
+.pbar{width:140px;height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0}
+#ptext{font-size:14px;color:var(--mute);white-space:nowrap}
+.wrap{display:flex;max-width:1200px;margin:0 auto}
+nav{width:290px;flex:none;padding:16px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}
+nav h4{margin:16px 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+nav a{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.3}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--soft);font-weight:700;color:var(--brand)}
+nav a .t{margin-left:auto;font-size:15px}
+main{flex:1;min-width:0;padding:24px 20px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:20px}
+main h2{font-size:30px;line-height:1.2;margin:0 0 4px}
+main h3{margin:26px 0 6px;font-size:21px}
+.kicker{color:var(--brand);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.big{font-size:20px}
+.tip,.warn,.fun{border-radius:14px;padding:12px 16px;margin:16px 0}
+.tip{background:var(--soft)}
+.warn{background:#fff1e6;color:#6b3300}
+.fun{background:#e7f9ee;color:#0d4d2a}
+@media (prefers-color-scheme:dark){.warn{background:#3a2615;color:#ffd9b8}.fun{background:#12301f;color:#bff0d3}}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.mod{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.mod h4{margin:0 0 6px}
+.mod a{display:block;color:var(--ink);text-decoration:none;padding:3px 0;font-size:16px}
+.mod a:hover{color:var(--brand)}
+.btn{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:16px;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.try{margin:16px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.try .bar{background:var(--soft);padding:6px 12px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.try textarea{width:100%;display:block;border:0;background:var(--code);color:var(--codeink);font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;resize:vertical;min-height:100px;tab-size:4}
+.try .inp{width:100%;border:0;border-top:1px solid var(--line);padding:8px 12px;font:15px ui-monospace,monospace;background:var(--card);color:var(--ink)}
+.try pre.out{margin:0;padding:10px 12px;background:#000;color:#9dffb0;font:15px/1.5 ui-monospace,monospace;white-space:pre-wrap;min-height:44px}
+.try .bar button{padding:5px 14px;font-size:14px}
+.quiz .q{margin:18px 0}
+.quiz label{display:block;border:1px solid var(--line);border-radius:12px;padding:9px 14px;margin:6px 0;cursor:pointer}
+.quiz label:hover{background:var(--soft)}
+.quiz label.right{border-color:var(--ok);background:#e5f8ec;color:#0b4d28}
+.quiz label.wrong{border-color:var(--bad);background:#fde8e8;color:#6a1414}
+.quiz .why{font-size:16px;color:var(--mute);margin-top:4px}
+.bits{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.bit{width:62px;text-align:center}
+.bit button{width:100%;height:58px;border-radius:12px;border:2px solid var(--brand);background:var(--card);color:var(--ink);font-size:26px;font-weight:700;cursor:pointer}
+.bit button.on{background:var(--brand);color:#fff}
+.bit small{display:block;color:var(--mute);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:190px;margin:14px 0}
+.bars div{flex:1;background:var(--brand);border-radius:6px 6px 0 0;color:#fff;font-size:13px;text-align:center;padding-top:2px;transition:height .15s}
+.bars div.a{background:#f59e0b}.bars div.d{background:var(--ok)}
+.gate{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.gate div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.lamp{display:inline-block;width:26px;height:26px;border-radius:50%;background:#555;vertical-align:middle}
+.lamp.on{background:#ffd43b;box-shadow:0 0 14px #ffd43b}
+iframe.live{width:100%;height:200px;border:0;background:#fff;display:block}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+@media (max-width:860px){
+ #menuBtn{display:block}
+ nav{position:fixed;left:0;top:58px;background:var(--card);z-index:15;transform:translateX(-105%);transition:transform .2s;width:84%;max-width:320px;border-right:1px solid var(--line)}
+ nav.open{transform:none}
+ .pbar{width:70px}#ptext{display:none}
+ main h2{font-size:25px}
+ body{font-size:17px}
+}
+</style>
+</head>
+<body>
+<header>
+ <button id="menuBtn" aria-label="Open lesson list">&#9776; Lessons</button>
+ <h1><span>Computer Science Made Easy</span> <small style="font-weight:400;color:var(--mute)">Class 9</small></h1>
+ <div class="pbar"><i id="pfill"></i></div><div id="ptext"></div>
+</header>
+<div class="wrap">
+ <nav id="nav"></nav>
+ <main id="main"></main>
+</div>
+
+<script>
+/* ---------- helper for lesson data ---------- */
+const MODULES=[
+{name:"Part 1 - How Computers Work",lessons:[
+{id:"what-is-computer",icon:"💻",title:"What is a computer?",body:`
+<p class="big">A computer is a machine that takes <b>input</b>, <b>processes</b> it, and gives <b>output</b>. It can also <b>store</b> things.</p>
+<table><tr><th>Step</th><th>Meaning</th><th>Example (mobile)</th></tr>
+<tr><td>Input</td><td>Data going in</td><td>You type a message, touch the screen</td></tr>
+<tr><td>Process</td><td>Thinking / calculating</td><td>Phone checks your PIN</td></tr>
+<tr><td>Output</td><td>Result coming out</td><td>Screen unlocks, sound plays</td></tr>
+<tr><td>Storage</td><td>Keeping data safe</td><td>Photos saved in gallery</td></tr></table>
+<h3>Hardware and Software</h3>
+<p><b>Hardware</b> = parts you can touch (keyboard, mouse, screen, CPU). <b>Software</b> = instructions you cannot touch (Chrome, games, WhatsApp). Hardware without software is like a body without a mind.</p>
+<h3>Inside the box</h3>
+<table><tr><th>Part</th><th>Think of it as</th><th>Job</th></tr>
+<tr><td>CPU</td><td>The brain</td><td>Does all calculations and follows instructions</td></tr>
+<tr><td>RAM</td><td>Your study table</td><td>Holds what you are working on right now. Becomes empty when power goes off.</td></tr>
+<tr><td>Storage (SSD / HDD)</td><td>Your cupboard</td><td>Keeps files for a long time, even when power is off</td></tr>
+<tr><td>GPU</td><td>Artist</td><td>Draws pictures and games fast</td></tr>
+<tr><td>Motherboard</td><td>The city roads</td><td>Connects every part together</td></tr></table>
+<div class="fun">💡 <b>Fun fact:</b> A smartphone is a computer too. It has a CPU, RAM, storage, input (touch) and output (screen).</div>`,
+quiz:[["Which part is called the 'brain' of the computer?",["RAM","CPU","Monitor","Mouse"],1,"The CPU does all the calculations."],
+["Your open game disappears when the power goes off. Which memory holds it while playing?",["RAM","Storage cupboard","Keyboard","Speaker"],0,"RAM is temporary. Storage (SSD/HDD) is permanent."],
+["Which one is SOFTWARE?",["Keyboard","Screen","WhatsApp","Mouse"],2,"You cannot touch software; it is a set of instructions."]]},
+
+{id:"binary",icon:"🔢",title:"Bits and Binary",body:`
+<p class="big">A computer has only two things: <b>ON</b> and <b>OFF</b> (like a switch). We write ON as <b>1</b> and OFF as <b>0</b>. One 0 or 1 is called a <b>bit</b>. 8 bits make a <b>byte</b>.</p>
+<h3>Why only 0 and 1?</h3>
+<p>Electricity is easy to read as "there" or "not there". So everything in a computer - videos, songs, games - is just a long line of 0s and 1s.</p>
+<h3>How binary counting works</h3>
+<p>In our normal (decimal) system each place is worth 10 times more: 1, 10, 100... In binary each place is worth <b>2 times</b> more: 1, 2, 4, 8, 16, 32, 64, 128.</p>
+<p>Click the switches below. Add the numbers of the ON switches. That is the decimal number!</p>
+<div data-widget="bits"></div>
+<h3>Try it by hand</h3>
+<p>Binary <code>1011</code> = 8 + 0 + 2 + 1 = <b>11</b>.</p>
+<p>Let Python do it too:</p>
+<pre class="try">print(bin(25))          # 25 in binary
+print(int("11001", 2))  # binary 11001 to normal number
+print(bin(2026))</pre>
+<div class="tip">Bin means <code>0b</code> in front. So <code>0b11001</code> is just <code>11001</code> in binary.</div>`,
+quiz:[["What is 1 byte?",["1 bit","4 bits","8 bits","10 bits"],2,"8 bits = 1 byte."],
+["What is binary 101 in normal numbers?",["3","5","7","10"],1,"4 + 0 + 1 = 5"],
+["Which digits does a computer use?",["0 to 9","0 and 1","1 and 2","A to Z"],1,"Only 0 and 1 (OFF and ON)."]]},
+
+{id:"storing-data",icon:"🎨",title:"How computers store text, pictures and sound",body:`
+<p class="big">If a computer only knows 0 and 1, how does it show letters, photos and songs? By using <b>codes</b>.</p>
+<h3>1. Text</h3>
+<p>Every letter has a secret number. This table of numbers is called <b>ASCII</b> (and Unicode for all languages, emoji and Marathi/Hindi). <code>A</code> = 65, <code>B</code> = 66, <code>a</code> = 97.</p>
+<pre class="try">print(ord("A"))      # letter to number
+print(ord("a"))
+print(chr(72), chr(105))  # numbers to letters
+word = "CAT"
+for letter in word:
+    print(letter, "=", ord(letter), "=", bin(ord(letter)))</pre>
+<h3>2. Pictures</h3>
+<p>A picture is a grid of tiny dots called <b>pixels</b>. Each pixel has a colour. A colour is made by mixing <b>Red, Green, Blue</b> (RGB), each from 0 to 255. Red = (255,0,0). White = (255,255,255). Black = (0,0,0).</p>
+<h3>3. Sound</h3>
+<p>The computer measures the sound wave thousands of times every second and saves each measurement as a number. Playing it back turns the numbers into sound again.</p>
+<h3>Sizes</h3>
+<table><tr><th>Unit</th><th>Size</th></tr><tr><td>1 KB</td><td>about 1,000 bytes (a short text)</td></tr><tr><td>1 MB</td><td>1,000 KB (a photo)</td></tr><tr><td>1 GB</td><td>1,000 MB (a movie)</td></tr><tr><td>1 TB</td><td>1,000 GB (a big hard disk)</td></tr></table>
+<div class="fun">🎮 Try: change <code>"CAT"</code> to your own name and run it!</div>`,
+quiz:[["A picture is made of tiny dots called...",["Bytes","Pixels","Letters","Pages"],1,"Pixels."],
+["What are the 3 colours in RGB?",["Red Green Blue","Rose Gold Brown","Red Grey Black","Rust Green Beige"],0,"Red, Green, Blue."],
+["Which is bigger?",["1 MB","1 KB","1 GB","1 byte"],2,"GB > MB > KB > byte."]]},
+
+{id:"operating-system",icon:"🗂️",title:"Operating System and Files",body:`
+<p class="big">The <b>Operating System (OS)</b> is the manager of the computer. It sits between you and the hardware.</p>
+<p>Examples: <b>Windows</b>, <b>macOS</b>, <b>Linux</b> (computers) and <b>Android</b>, <b>iOS</b> (phones).</p>
+<h3>What does an OS do?</h3>
+<ul><li><b>Runs apps</b> - opens Chrome, games, etc.</li><li><b>Manages memory</b> - gives each app its share of RAM.</li><li><b>Manages files</b> - saves and finds your documents.</li><li><b>Talks to devices</b> - printer, keyboard, Wi-Fi.</li><li><b>Keeps you safe</b> - passwords and permissions.</li></ul>
+<h3>Files and Folders</h3>
+<p>A <b>file</b> is one item (photo.jpg, notes.txt). A <b>folder</b> keeps files together. The folder path is like an address: <code>C:\\Users\\Aman\\Pictures\\trip.jpg</code></p>
+<table><tr><th>Extension</th><th>Type</th></tr><tr><td>.txt</td><td>Plain text</td></tr><tr><td>.jpg / .png</td><td>Picture</td></tr><tr><td>.mp3</td><td>Music</td></tr><tr><td>.mp4</td><td>Video</td></tr><tr><td>.py</td><td>Python program</td></tr><tr><td>.html</td><td>Web page</td></tr></table>
+<h3>Multitasking</h3>
+<p>You listen to a song and type a document at once. The CPU switches between tasks so fast (thousands of times a second) that it feels like everything runs together.</p>
+<div class="tip">Always keep a <b>backup</b> - a second copy of important files (pen drive or cloud). Computers can fail!</div>`,
+quiz:[["Which is an Operating System?",["Chrome","Android","Word","Calculator"],1,"Android runs the phone."],
+["What does the file ending .py mean?",["Picture","Music","Python program","Video"],2,".py = Python file."],
+["Why make a backup?",["To make the PC faster","To keep a safe second copy","To save electricity","To change the OS"],1,"If the first copy is lost, you still have the second."]]}
+]},
+
+{name:"Part 2 - Internet and Safety",lessons:[
+{id:"internet",icon:"🌐",title:"How the Internet works",body:`
+<p class="big">The internet is a huge network of computers joined by cables, towers and satellites. Billions of devices talk to each other.</p>
+<h3>Internet is not the same as the Web</h3>
+<p>The <b>Internet</b> is the roads. The <b>Web</b> (websites) is one of the things travelling on the roads. WhatsApp, email and games also use the internet.</p>
+<h3>What happens when you type google.com?</h3>
+<ol>
+<li><b>Your browser</b> (Chrome) is the <b>client</b>. It wants a page.</li>
+<li><b>DNS</b> is the phone book of the internet. It changes the name <code>google.com</code> into a number address called the <b>IP address</b> (like 142.250.x.x).</li>
+<li>Your request travels through your <b>router</b> and the <b>ISP</b> (Jio, Airtel...) to the <b>server</b>.</li>
+<li>The <b>server</b> is a powerful computer that keeps the website. It sends the page back in small pieces called <b>packets</b>.</li>
+<li>Your browser joins the packets and shows the page. All of this takes less than a second!</li>
+</ol>
+<h3>Words to know</h3>
+<table><tr><th>Word</th><th>Easy meaning</th></tr>
+<tr><td>URL</td><td>Web address, like https://www.wikipedia.org</td></tr>
+<tr><td>HTTP / HTTPS</td><td>The language browsers and servers speak. HTTPS is the safe (locked) version.</td></tr>
+<tr><td>Wi-Fi</td><td>Internet without wires</td></tr>
+<tr><td>Bandwidth</td><td>How wide the road is (speed)</td></tr>
+<tr><td>Cloud</td><td>Someone else's computer that stores your data (Google Drive)</td></tr></table>
+<div class="fun">🧪 Try at home: open the browser, type the IP <code>8.8.8.8</code> (Google's DNS) in the address bar and see what happens.</div>`,
+quiz:[["What changes a name like google.com into an IP address?",["Router","DNS","Browser","Keyboard"],1,"DNS = the phone book of the internet."],
+["The computer that keeps a website is called...",["Client","Server","Mouse","Packet"],1,"Server."],
+["Which is the safe version of HTTP?",["HTTPX","HTTPS","HTTPP","WWW"],1,"The S means Secure."]]},
+
+{id:"cyber-safety",icon:"🛡️",title:"Staying safe online",body:`
+<p class="big">The internet is great, but some people try to cheat. A smart user knows the tricks.</p>
+<h3>1. Strong passwords</h3>
+<ul><li>At least 10 characters. Mix letters, numbers and symbols.</li><li>Never use your name, birthday or <code>123456</code>.</li><li>Use a <b>different password</b> for each important account.</li><li>Never share it - not even with friends.</li></ul>
+<p>Test how strong a password is (do not type your real one!):</p>
+<pre class="try">pw = "MyDog2026!"
+score = 0
+if len(pw) >= 10: score += 1
+if any(c.isdigit() for c in pw): score += 1
+if any(c.isupper() for c in pw): score += 1
+if any(not c.isalnum() for c in pw): score += 1
+print("Strength score out of 4:", score)</pre>
+<h3>2. Phishing</h3>
+<p>A fake message that pretends to be a bank, a game or a gift to steal your details. Signs: <b>urgent threat</b> ("Account will close in 1 hour!"), <b>free prizes</b>, <b>strange links</b>.</p>
+<h3>3. OTP and UPI</h3>
+<div class="warn">⚠️ <b>Never share your OTP, PIN or CVV with anyone.</b> A real bank never asks for it. If someone asks you to <i>enter</i> your UPI PIN to <i>receive</i> money - it is a scam. PIN is only needed to <u>send</u> money.</div>
+<h3>4. Be kind and careful</h3>
+<ul><li>Do not share your address, school or photos with strangers.</li><li>If someone online makes you uncomfortable, tell your parents. Cyber bullying is wrong.</li><li>Use only original/legal software and think before you forward messages - many are fake news.</li></ul>
+<p>In India you can report cyber crime at <b>cybercrime.gov.in</b> or call <b>1930</b>.</p>`,
+quiz:[["You get an SMS: 'You won an iPhone! Click this link now'. What do you do?",["Click quickly","Ignore and delete - it is phishing","Forward to all friends","Share your OTP"],1,"Free prizes with urgency are a classic trick."],
+["Who can you share your OTP with?",["Bank officer","Friend","Nobody","Teacher"],2,"Nobody. Ever."],
+["Which password is the strongest?",["rahul123","password","Rx#9tLm!42q","11111111"],2,"Long with mixed characters."]]}
+]},
+
+{name:"Part 3 - Think Like a Programmer",lessons:[
+{id:"algorithms",icon:"🧩",title:"Algorithms and Flowcharts",body:`
+<p class="big">An <b>algorithm</b> is a list of simple steps to solve a problem. A <b>program</b> is an algorithm written for a computer.</p>
+<h3>Daily life algorithm: making tea ☕</h3>
+<ol><li>Boil water</li><li>Add tea leaves and sugar</li><li>Add milk</li><li>Boil for 2 minutes</li><li>Strain into a cup</li></ol>
+<p>If you change the order, you get a different (bad) result. Computers follow your steps <b>exactly</b>, so steps must be clear and in order.</p>
+<h3>Flowchart symbols</h3>
+<table><tr><th>Shape</th><th>Meaning</th></tr><tr><td>Oval</td><td>Start / End</td></tr><tr><td>Rectangle</td><td>A process (do something)</td></tr><tr><td>Parallelogram</td><td>Input / Output</td></tr><tr><td>Diamond</td><td>A decision (Yes / No)</td></tr></table>
+<h3>Example: Is a number even or odd?</h3>
+<pre style="background:var(--soft);padding:14px;border-radius:12px;overflow:auto">START
+  |
+READ number
+  |
+  v
+Is number divided by 2 with remainder 0 ?
+  |-- YES --> PRINT "Even"
+  |-- NO  --> PRINT "Odd"
+  |
+END</pre>
+<p>This written style is called <b>pseudocode</b> - plain language that looks like code.</p>
+<h3>The 3 building blocks of every program</h3>
+<ol><li><b>Sequence</b> - steps one after another</li><li><b>Selection</b> - choose using a decision (if/else)</li><li><b>Iteration</b> - repeat steps (loops)</li></ol>
+<h3>Problem solving method</h3>
+<p><b>Understand</b> the problem -> <b>Plan</b> steps -> <b>Write</b> code -> <b>Test</b> -> <b>Fix mistakes</b> (called debugging).</p>
+<div class="fun">🐞 The word "bug" came from a real moth stuck inside an old computer in 1947!</div>`,
+quiz:[["A step-by-step list to solve a problem is called a...",["Virus","Algorithm","Browser","Folder"],1,"Algorithm."],
+["Which flowchart shape is used for a decision?",["Oval","Rectangle","Diamond","Circle"],2,"Diamond = Yes/No question."],
+["Fixing mistakes in a program is called...",["Debugging","Compiling","Booting","Formatting"],0,"Debugging."]]}
+]},
+
+{name:"Part 4 - Learn Python",lessons:[
+{id:"py-first",icon:"🐍",title:"Your first Python program",body:`
+<p class="big">Python is a popular, easy language used by Google, NASA and Instagram. It reads almost like English.</p>
+<p>Below is a <b>live code box</b>. Press <b>▶ Run</b>. The first run may take a few seconds to wake up Python. You can edit the code and run again - you cannot break anything!</p>
+<pre class="try">print("Hello, world!")
+print("My name is Python")</pre>
+<h3>print()</h3>
+<p><code>print()</code> shows something on the screen. Text must be inside quotes <code>" "</code>.</p>
+<pre class="try">print("I love cricket")
+print(2 + 3)
+print("2 + 3")          # in quotes = just text
+print("Ha" * 3)</pre>
+<h3>Comments</h3>
+<p>A line starting with <code>#</code> is a <b>comment</b>. Python ignores it. It is a note for humans.</p>
+<h3>Common beginner mistakes</h3>
+<ul><li>Forgetting the closing quote or bracket.</li><li><code>Print</code> with a capital P will not work. Python is <b>case-sensitive</b>.</li><li>Wrong spaces at the start of a line (indentation).</li></ul>
+<div class="fun">🎯 <b>Your turn:</b> make Python print your name, your school and your favourite player on 3 lines.</div>`,
+quiz:[["Which line prints Hello on screen?",["print(Hello)","print('Hello')","Print('Hello')","say Hello"],1,"Text needs quotes and print is lowercase."],
+["What is a comment in Python?",["A line starting with #","A line with print","A loop","A mistake"],0,"# lines are ignored by Python."],
+["What does print('Ha' * 3) show?",["Ha*3","HaHaHa","3Ha","Error"],1,"Text times 3 repeats it."]]},
+
+{id:"py-variables",icon:"📦",title:"Variables and Data Types",body:`
+<p class="big">A <b>variable</b> is a labelled box where we keep a value. The label is the name.</p>
+<pre class="try">name = "Aryan"
+age = 14
+height = 5.4
+is_student = True
+
+print(name)
+print("Age:", age)
+print(name, "is", age, "years old")</pre>
+<h3>Data types</h3>
+<table><tr><th>Type</th><th>Python name</th><th>Example</th></tr>
+<tr><td>Whole number</td><td>int</td><td>14, -5, 1000</td></tr>
+<tr><td>Decimal number</td><td>float</td><td>5.4, 3.14</td></tr>
+<tr><td>Text</td><td>str (string)</td><td>"hello", 'Pune'</td></tr>
+<tr><td>True / False</td><td>bool</td><td>True, False</td></tr></table>
+<pre class="try">x = 7
+print(type(x))
+print(type(3.14))
+print(type("hi"))
+print(type(True))</pre>
+<h3>Rules for names</h3>
+<ul><li>Use letters, digits and <code>_</code>. Cannot start with a digit.</li><li>No spaces: write <code>my_score</code>, not <code>my score</code>.</li><li>Choose meaningful names: <code>price</code> is better than <code>p</code>.</li></ul>
+<h3>Changing a variable</h3>
+<pre class="try">score = 0
+score = score + 10
+score = score + 6
+print("Score:", score)</pre>
+<div class="tip">The = sign here is not "equal" in maths. It means <b>put the value on the right into the box on the left</b>.</div>`,
+quiz:[["Which is a valid variable name?",["2name","my score","my_score","print!"],2,"Underscore is allowed, spaces are not."],
+["What is the type of 3.14?",["int","str","float","bool"],2,"Numbers with a decimal point are float."],
+["After x = 5 and x = x + 2, what is x?",["5","2","7","52"],2,"5 + 2 = 7."]]},
+
+{id:"py-operators",icon:"🧮",title:"Input and Operators",body:`
+<p class="big">Let us make the program <b>talk to the user</b> with <code>input()</code> and do maths with <b>operators</b>.</p>
+<h3>input()</h3>
+<p>Type your answer in the small <b>Input</b> box below the code, then press Run.</p>
+<pre class="try">name = input("What is your name? ")
+print("Hello,", name)</pre>
+<div class="warn">⚠️ <code>input()</code> always gives <b>text</b>. To do maths, change it to a number using <code>int()</code> or <code>float()</code>.</div>
+<pre class="try">a = int(input("First number: "))
+b = int(input("Second number: "))
+print("Sum =", a + b)
+print("Product =", a * b)</pre>
+<h3>Operators</h3>
+<table><tr><th>Symbol</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+<tr><td>+</td><td>add</td><td>7 + 2</td><td>9</td></tr><tr><td>-</td><td>subtract</td><td>7 - 2</td><td>5</td></tr>
+<tr><td>*</td><td>multiply</td><td>7 * 2</td><td>14</td></tr><tr><td>/</td><td>divide</td><td>7 / 2</td><td>3.5</td></tr>
+<tr><td>//</td><td>whole division</td><td>7 // 2</td><td>3</td></tr><tr><td>%</td><td>remainder</td><td>7 % 2</td><td>1</td></tr>
+<tr><td>**</td><td>power</td><td>7 ** 2</td><td>49</td></tr></table>
+<pre class="try">print(17 / 5)
+print(17 // 5)
+print(17 % 5)    # remainder, very useful!
+print(2 ** 10)</pre>
+<h3>Mini project: Simple interest</h3>
+<pre class="try">p = float(input("Principal amount: "))
+r = float(input("Rate % per year: "))
+t = float(input("Time in years: "))
+si = p * r * t / 100
+print("Simple interest =", si)
+print("Total =", p + si)</pre>`,
+quiz:[["What does 17 % 5 give?",["3","2","3.4","12"],1,"17 = 5x3 + 2. The remainder is 2."],
+["input() always returns...",["A number","Text","True","Nothing"],1,"Text. Use int() to convert."],
+["What is 2 ** 3?",["6","5","8","9"],2,"2 x 2 x 2 = 8."]]},
+
+{id:"py-if",icon:"🔀",title:"Decisions: if, elif, else",body:`
+<p class="big">Programs must make choices. Like: <i>If it rains, take an umbrella, else wear a cap.</i></p>
+<pre class="try">marks = int(input("Enter your marks: "))
+if marks >= 35:
+    print("Pass")
+else:
+    print("Fail")</pre>
+<div class="warn">⚠️ Note the <b>colon :</b> and the <b>4 spaces</b> (indentation) before the inner lines. Python uses spaces to know which lines belong inside the if.</div>
+<h3>Comparison operators</h3>
+<table><tr><th>Symbol</th><th>Meaning</th></tr><tr><td>==</td><td>is equal to (two equal signs!)</td></tr><tr><td>!=</td><td>is not equal to</td></tr><tr><td>&gt;  &lt;</td><td>greater / less than</td></tr><tr><td>&gt;=  &lt;=</td><td>greater or equal / less or equal</td></tr></table>
+<h3>More than two choices: elif</h3>
+<pre class="try">marks = int(input("Enter your marks (0-100): "))
+if marks >= 75:
+    print("Grade A - Excellent!")
+elif marks >= 50:
+    print("Grade B - Good")
+elif marks >= 35:
+    print("Grade C - Pass")
+else:
+    print("Fail - try again")</pre>
+<h3>and / or / not</h3>
+<pre class="try">age = int(input("Your age: "))
+has_ticket = True
+if age >= 12 and has_ticket:
+    print("You can enter the show")
+else:
+    print("Sorry, cannot enter")</pre>
+<h3>Even or odd (from our flowchart!)</h3>
+<pre class="try">n = int(input("Number: "))
+if n % 2 == 0:
+    print("Even")
+else:
+    print("Odd")</pre>`,
+quiz:[["Which symbol checks if two things are equal?",["=","==","=>","!="],1,"== compares. = stores."],
+["What must come at the end of an if line?",["A semicolon ;","A colon :","A full stop .","Nothing"],1,"if condition:"],
+["10 % 2 == 0 is...",["True","False","Error","10"],0,"Remainder is 0, so it is True (even number)."]]},
+
+{id:"py-loops",icon:"🔁",title:"Loops: repeating things",body:`
+<p class="big">Computers never get bored. A <b>loop</b> repeats code many times so you do not have to write it again and again.</p>
+<h3>for loop - repeat a fixed number of times</h3>
+<pre class="try">for i in range(5):
+    print("Hello", i)</pre>
+<p><code>range(5)</code> gives 0, 1, 2, 3, 4 (starts from 0 and stops before 5).</p>
+<pre class="try">for i in range(1, 11):     # 1 to 10
+    print(i)</pre>
+<h3>Multiplication table</h3>
+<pre class="try">n = int(input("Table of which number? "))
+for i in range(1, 11):
+    print(n, "x", i, "=", n * i)</pre>
+<h3>Add numbers 1 to 100 (Gauss did this as a kid!)</h3>
+<pre class="try">total = 0
+for i in range(1, 101):
+    total = total + i
+print("Sum =", total)</pre>
+<h3>while loop - repeat until a condition becomes False</h3>
+<pre class="try">count = 1
+while count &lt;= 5:
+    print("Count is", count)
+    count = count + 1
+print("Done!")</pre>
+<div class="warn">⚠️ If you forget <code>count = count + 1</code> the loop never ends (an <b>infinite loop</b>) and the page will hang. Always make sure the loop can stop!</div>
+<h3>Pattern printing</h3>
+<pre class="try">for i in range(1, 6):
+    print("*" * i)</pre>
+<div class="fun">🎯 <b>Challenge:</b> change the code to print a pyramid of numbers: 1, 12, 123, 1234...</div>`,
+quiz:[["How many times does for i in range(3) run?",["2","3","4","Forever"],1,"i takes 0, 1, 2 = 3 times."],
+["What does range(1, 4) give?",["1,2,3,4","1,2,3","0,1,2,3","2,3,4"],1,"Start included, end excluded."],
+["What is an infinite loop?",["A loop that never stops","A very fast loop","A loop with numbers","A loop with text"],0,"The condition never becomes False."]]},
+
+{id:"py-lists",icon:"📋",title:"Lists and Strings",body:`
+<p class="big">A <b>list</b> keeps many values in one variable, inside square brackets.</p>
+<pre class="try">fruits = ["apple", "mango", "banana"]
+print(fruits)
+print(fruits[0])      # first item (counting starts at 0)
+print(fruits[2])
+print(len(fruits))    # how many items</pre>
+<h3>Change a list</h3>
+<pre class="try">players = ["Rohit", "Virat"]
+players.append("Bumrah")     # add at end
+players.insert(0, "Dhoni")   # add at position 0
+players.remove("Virat")
+print(players)
+players.sort()
+print(players)</pre>
+<h3>Loop over a list</h3>
+<pre class="try">marks = [78, 56, 91, 40, 67]
+for m in marks:
+    print(m)
+print("Total:", sum(marks))
+print("Highest:", max(marks))
+print("Average:", sum(marks) / len(marks))</pre>
+<h3>Strings are like lists of letters</h3>
+<pre class="try">word = "Computer"
+print(word[0])        # C
+print(word[-1])       # last letter
+print(word.upper())
+print(len(word))
+print(word[::-1])     # reverse!
+print("put" in word)</pre>
+<h3>Palindrome checker</h3>
+<pre class="try">w = input("Enter a word: ").lower()
+if w == w[::-1]:
+    print("Palindrome!")
+else:
+    print("Not a palindrome")</pre>
+<p>Try: <code>madam</code>, <code>level</code>, <code>python</code>.</p>`,
+quiz:[["What is fruits[0] if fruits = ['apple','mango']?",["mango","apple","0","Error"],1,"Counting starts at 0."],
+["Which adds an item at the end of a list?",["add()","append()","push()","insert_end()"],1,"list.append(x)."],
+["What does len('Pune') give?",["3","4","5","Pune"],1,"4 letters."]]},
+
+{id:"py-functions",icon:"⚙️",title:"Functions",body:`
+<p class="big">A <b>function</b> is a mini-program with a name. You write it once and use it many times. Like a recipe you can cook again and again.</p>
+<pre class="try">def greet():
+    print("Hello!")
+    print("Welcome to class")
+
+greet()
+greet()</pre>
+<h3>Parameters and return</h3>
+<p>Parameters are inputs to a function. <code>return</code> sends back a result.</p>
+<pre class="try">def square(n):
+    return n * n
+
+print(square(4))
+print(square(9))
+
+def add(a, b):
+    return a + b
+
+result = add(10, 5)
+print("Result:", result)</pre>
+<h3>Useful example: grade function</h3>
+<pre class="try">def grade(marks):
+    if marks >= 75:
+        return "A"
+    elif marks >= 50:
+        return "B"
+    elif marks >= 35:
+        return "C"
+    return "Fail"
+
+for m in [90, 60, 40, 20]:
+    print(m, "->", grade(m))</pre>
+<h3>Why use functions?</h3>
+<ul><li>No repeating code</li><li>Easy to fix - change in one place</li><li>Big problems become small pieces</li></ul>
+<h3>Python's built-in functions</h3>
+<p>You already used them: <code>print()</code>, <code>len()</code>, <code>range()</code>, <code>input()</code>, <code>max()</code>. Python also has <b>modules</b> full of extra functions:</p>
+<pre class="try">import random
+import math
+print(random.randint(1, 6))     # roll a dice!
+print(math.sqrt(144))
+print(math.pi)</pre>`,
+quiz:[["Which keyword creates a function?",["func","def","make","function"],1,"def name():"],
+["What does return do?",["Prints on screen","Sends a result back","Stops Python","Repeats code"],1,"return gives the value back to the caller."],
+["Why are functions useful?",["Avoid repeating code","Make files bigger","Slow the computer","Remove variables"],0,"Write once, use many times."]]},
+
+{id:"py-dict",icon:"🗃️",title:"Dictionaries and Data Structures",body:`
+<p class="big">A <b>data structure</b> is a smart way to keep data so it is easy to use. You already know the <b>list</b>. Let us meet three more.</p>
+<h3>1. Dictionary - like a real dictionary (word -> meaning)</h3>
+<p>It stores <b>key : value</b> pairs. Great for a phone book or marksheet.</p>
+<pre class="try">student = {"name": "Riya", "age": 14, "city": "Pune"}
+print(student["name"])
+student["marks"] = 88          # add new item
+print(student)
+for key in student:
+    print(key, "=", student[key])</pre>
+<h3>2. Stack - like a pile of plates (Last In, First Out)</h3>
+<p>The last plate you put is the first you take. The "Undo" button and browser Back button use a stack.</p>
+<pre class="try">stack = []
+stack.append("page1")
+stack.append("page2")
+stack.append("page3")
+print("Current:", stack[-1])
+stack.pop()                 # go Back
+print("After Back:", stack[-1])</pre>
+<h3>3. Queue - like a ticket line (First In, First Out)</h3>
+<pre class="try">queue = ["Asha", "Ravi", "Meena"]
+queue.append("Karan")        # new person joins at the back
+first = queue.pop(0)         # first person served
+print("Served:", first)
+print("Waiting:", queue)</pre>
+<h3>4. Set - no duplicates</h3>
+<pre class="try">marks = [1, 2, 2, 3, 3, 3]
+print(set(marks))</pre>
+<h3>Word counter (real-world use)</h3>
+<pre class="try">text = "to be or not to be"
+count = {}
+for w in text.split():
+    count[w] = count.get(w, 0) + 1
+print(count)</pre>`,
+quiz:[["A stack follows...",["First In First Out","Last In First Out","Random order","Alphabet order"],1,"Last plate on top comes off first."],
+["What does a dictionary store?",["key : value pairs","Only numbers","Only pictures","Only loops"],0,"Each key points to a value."],
+["A queue is like...",["Pile of plates","Line at a ticket window","A mirror","A calculator"],1,"First come, first served."]]}
+]},
+
+{name:"Part 5 - Smart Ideas in Computing",lessons:[
+{id:"sorting",icon:"📊",title:"Searching and Sorting",body:`
+<p class="big">Two jobs computers do all the time: <b>find</b> something and <b>arrange</b> things in order.</p>
+<h3>Searching</h3>
+<p><b>Linear search</b>: check items one by one from the start. Slow for a big list.</p>
+<p><b>Binary search</b>: works on a <b>sorted</b> list. Look in the middle. If the number is smaller, throw away the right half. Repeat. Like guessing a number between 1 and 100 - you can always find it in 7 guesses!</p>
+<pre class="try">def binary_search(items, target):
+    low = 0
+    high = len(items) - 1
+    steps = 0
+    while low &lt;= high:
+        steps += 1
+        mid = (low + high) // 2
+        if items[mid] == target:
+            return mid, steps
+        elif items[mid] &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1, steps
+
+numbers = list(range(1, 1001))      # 1 to 1000
+print(binary_search(numbers, 777))  # (index, steps)</pre>
+<p>Only about 10 steps to search 1000 numbers!</p>
+<h3>Sorting - watch it happen</h3>
+<p>Press a button to watch <b>Bubble sort</b> (swap neighbours if they are in the wrong order) and <b>Selection sort</b> (pick the smallest each time). Orange bars are being compared.</p>
+<div data-widget="sort"></div>
+<pre class="try">marks = [56, 91, 40, 78, 67]
+marks.sort()
+print(marks)
+marks.sort(reverse=True)
+print(marks)
+print(sorted(["Zoya", "Aman", "Kabir"]))</pre>
+<div class="tip">In real programs we use Python's built-in <code>sort()</code>. It is very fast. Learning bubble sort helps you <b>understand how sorting thinks</b>.</div>`,
+quiz:[["Binary search needs the list to be...",["Sorted","Short","All text","Empty"],0,"Sorted order lets us throw half away."],
+["Bubble sort works by...",["Swapping neighbours that are in wrong order","Deleting numbers","Random guessing","Adding numbers"],0,"It bubbles big values to the end."],
+["Searching 1000 sorted items with binary search takes about...",["1000 steps","500 steps","10 steps","1 step"],2,"Each step halves the list: 2^10 = 1024."]]},
+
+{id:"logic-gates",icon:"💡",title:"Logic Gates",body:`
+<p class="big">Inside the CPU are billions of tiny switches called <b>transistors</b>. They are joined to make <b>logic gates</b>. A gate takes 1 or 2 inputs (0 or 1) and gives one output.</p>
+<p>Flip the inputs A and B and watch the lamps. A lit lamp means output = 1.</p>
+<div data-widget="gates"></div>
+<table><tr><th>Gate</th><th>Rule in words</th><th>Daily life</th></tr>
+<tr><td>AND</td><td>Output 1 only if <b>both</b> are 1</td><td>Fan works if power switch ON <b>and</b> plug ON</td></tr>
+<tr><td>OR</td><td>Output 1 if <b>any one</b> is 1</td><td>Room light from either switch</td></tr>
+<tr><td>NOT</td><td>Flips the input</td><td>Opposite switch</td></tr>
+<tr><td>XOR</td><td>Output 1 if inputs are <b>different</b></td><td>Staircase light: two switches</td></tr></table>
+<h3>Same idea in Python</h3>
+<pre class="try">a = True
+b = False
+print("a and b =", a and b)
+print("a or b  =", a or b)
+print("not a   =", not a)
+
+print("Truth table for AND")
+for x in [0, 1]:
+    for y in [0, 1]:
+        print(x, y, "->", x and y)</pre>
+<div class="fun">🧠 With just AND, OR and NOT gates you can build a calculator, a game console - even a supercomputer.</div>`,
+quiz:[["AND gate gives 1 when...",["Any input is 1","Both inputs are 1","No input is 1","Inputs differ"],1,"Both must be 1."],
+["NOT 1 =",["1","0","2","-1"],1,"NOT flips the value."],
+["What is a transistor?",["A tiny electronic switch","A programming language","A kind of file","A website"],0,"Billions of them form a CPU."]]},
+
+{id:"html-css",icon:"🌍",title:"Make a Web Page: HTML and CSS",body:`
+<p class="big">Every website is built with three languages: <b>HTML</b> (structure), <b>CSS</b> (style) and <b>JavaScript</b> (action). Today we do the first two.</p>
+<h3>HTML - the skeleton</h3>
+<p>HTML uses <b>tags</b> in angle brackets. Most tags open and close: <code>&lt;p&gt; text &lt;/p&gt;</code>.</p>
+<table><tr><th>Tag</th><th>Use</th></tr><tr><td>&lt;h1&gt; ... &lt;h6&gt;</td><td>Headings</td></tr><tr><td>&lt;p&gt;</td><td>Paragraph</td></tr><tr><td>&lt;b&gt; &lt;i&gt;</td><td>Bold, italic</td></tr><tr><td>&lt;a href="..."&gt;</td><td>Link</td></tr><tr><td>&lt;ul&gt; &lt;li&gt;</td><td>List</td></tr><tr><td>&lt;img src="..."&gt;</td><td>Picture</td></tr></table>
+<h3>Edit the code and see the page live below!</h3>
+<div data-widget="html"></div>
+<h3>CSS - the clothes</h3>
+<p>CSS says how things look: <code>selector { property: value; }</code></p>
+<ul><li><code>color</code> - text colour</li><li><code>background</code> - background colour</li><li><code>font-size</code> - size of text</li><li><code>border</code>, <code>padding</code> - box around text</li></ul>
+<div class="fun">🎯 <b>Challenge:</b> make a "About Me" page with your photo name, hobbies list and your favourite colour theme. Save the code in a file named <code>me.html</code> on your computer and double-click it - it opens in the browser!</div>`,
+quiz:[["Which language gives a web page its structure?",["CSS","HTML","Python","Excel"],1,"HTML."],
+["Which tag makes the biggest heading?",["<h6>","<p>","<h1>","<b>"],2,"h1 is the biggest."],
+["What does CSS do?",["Styles the page (colours, fonts)","Stores data","Connects to the internet","Makes images"],0,"CSS is the style language."]]},
+
+{id:"ai-basics",icon:"🤖",title:"Artificial Intelligence (AI) Basics",body:`
+<p class="big"><b>AI</b> means computers doing things that normally need human intelligence - understanding speech, recognising faces, translating languages, playing chess, chatting.</p>
+<h3>Normal program vs AI</h3>
+<table><tr><th>Normal program</th><th>Machine learning (AI)</th></tr>
+<tr><td>Human writes exact <b>rules</b></td><td>Computer <b>learns</b> the rules from many examples</td></tr>
+<tr><td>Same answer every time</td><td>Gets better with more data</td></tr>
+<tr><td>Example: calculator</td><td>Example: spam detector</td></tr></table>
+<h3>How does a machine learn?</h3>
+<ol><li>Collect lots of <b>data</b> (1 lakh photos of cats and dogs, labelled).</li><li>Let the computer <b>train</b> - it finds patterns (cats have pointy ears, etc.).</li><li><b>Test</b> it on new photos.</li><li>Use it to <b>predict</b> - "this is a cat, 97% sure".</li></ol>
+<h3>A tiny "learning" example</h3>
+<p>This program learns the pattern <b>y = 2x + 1</b> from examples, without being told the rule!</p>
+<pre class="try">xs = [1, 2, 3, 4, 5]
+ys = [3, 5, 7, 9, 11]
+w = 0.0
+b = 0.0
+for step in range(2000):          # keep improving
+    for x, y in zip(xs, ys):
+        guess = w * x + b
+        error = guess - y
+        w = w - 0.01 * error * x   # nudge to reduce the error
+        b = b - 0.01 * error
+print("Learned w =", round(w, 2), " b =", round(b, 2))
+print("Prediction for x=10:", round(w * 10 + b, 1))</pre>
+<h3>AI uses in daily life</h3>
+<p>YouTube suggestions, Google Maps traffic, face unlock, voice assistants, chatbots, crop disease detection for farmers.</p>
+<div class="warn">⚠️ AI can make mistakes and can be unfair if its data is biased. Always <b>check important facts</b> and never share private information with any AI.</div>
+<p><b>Use AI as a teacher, not a cheat tool:</b> ask it to <i>explain</i> and <i>give hints</i>, then try yourself.</p>`,
+quiz:[["In machine learning, the computer learns from...",["Data (examples)","Magic","Only rules typed by hand","Electricity"],0,"More good data means better learning."],
+["Which is an example of AI?",["Calculator adding 2+2","Spam filter in email","A light switch","A printer"],1,"The spam filter learns patterns."],
+["What should you do with an AI answer for an important fact?",["Trust it blindly","Double-check it","Ignore always","Print it"],1,"AI can be wrong. Verify."]]}
+]},
+
+{name:"Part 6 - Projects",lessons:[
+{id:"projects",icon:"🚀",title:"Mini Projects and What Next",body:`
+<p class="big">Now build real things! Run each one, then <b>change it</b> to make it yours.</p>
+<h3>Project 1: Guess the Number game</h3>
+<p>The computer picks a secret number from 1 to 20. You have 5 tries. (Type guesses one per line in the Input box, e.g. 10, 15, 12.)</p>
+<pre class="try">import random
+secret = random.randint(1, 20)
+tries = 5
+for i in range(tries):
+    guess = int(input("Guess (1-20): "))
+    if guess == secret:
+        print("You got it!")
+        break
+    elif guess &lt; secret:
+        print("Too low")
+    else:
+        print("Too high")
+else:
+    print("Out of tries. Number was", secret)</pre>
+<h3>Project 2: Quiz game</h3>
+<pre class="try">questions = {
+    "Capital of Maharashtra?": "mumbai",
+    "How many bits in a byte?": "8",
+    "Which language are we learning?": "python",
+}
+score = 0
+for q in questions:
+    ans = input(q + " ").lower().strip()
+    if ans == questions[q]:
+        print("Correct!")
+        score += 1
+    else:
+        print("Wrong. Answer:", questions[q])
+print("Score:", score, "/", len(questions))</pre>
+<h3>Project 3: Shop bill calculator</h3>
+<pre class="try">items = {"Notebook": 40, "Pen": 10, "Eraser": 5}
+total = 0
+for name in items:
+    qty = int(input("How many " + name + "? "))
+    total += qty * items[name]
+print("Bill = Rs", total)
+if total > 100:
+    print("You get 10% discount!")
+    print("Pay = Rs", total * 0.9)</pre>
+<h3>Project 4: Rock Paper Scissors</h3>
+<pre class="try">import random
+choices = ["rock", "paper", "scissors"]
+computer = random.choice(choices)
+you = input("rock, paper or scissors? ").lower()
+print("Computer chose", computer)
+if you == computer:
+    print("Draw")
+elif (you, computer) in [("rock","scissors"),("paper","rock"),("scissors","paper")]:
+    print("You win!")
+else:
+    print("Computer wins")</pre>
+<h3>Where to go next</h3>
+<ul>
+<li><b>Practice daily</b> - 20 to 30 minutes is better than 3 hours once a week.</li>
+<li><b>Install Python</b> on your computer from python.org (and the free editor <b>Thonny</b>, perfect for beginners).</li>
+<li>Learn <b>JavaScript</b> to make websites move; then try <b>Scratch</b>-style games with <b>pygame</b>.</li>
+<li>Explore the full <a href="https://csverse.alttab.live/" target="_blank" rel="noopener">CSverse</a> library - after this course, start with its <i>CS Foundations</i>, <i>Python</i>, <i>Data Structures</i> and <i>Algorithms</i> tracks.</li>
+</ul>
+<div class="fun">🏆 Finish all lessons and quizzes and you have completed the course. Well done!</div>`,
+quiz:[["Which Python module helps pick random numbers?",["math","random","time","os"],1,"import random."],
+["What is the best way to improve at coding?",["Only reading","Practice a little every day","Watching only videos","Memorising everything"],1,"Writing code regularly is the key."],
+["Which free editor is good for beginners?",["Thonny","Photoshop","Excel","Tally"],0,"Thonny is a simple Python editor."]]}
+]}
+];
+</script>
+<script>
+/* ---------- app ---------- */
+const flat=[];MODULES.forEach((m,mi)=>m.lessons.forEach(l=>{l.mod=mi;flat.push(l)}));
+let store={};
+try{store=JSON.parse(localStorage.getItem("csCourseClass9")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("csCourseClass9",JSON.stringify(store))}catch(e){}}
+const done=()=>store.done||(store.done={});
+const $=s=>document.querySelector(s);
+const nav=$("#nav"),main=$("#main");
+
+function buildNav(){
+  let h=`<a href="#home" data-id="home">🏠 <span>Start here</span></a>`;
+  MODULES.forEach(m=>{h+=`<h4>${m.name}</h4>`;m.lessons.forEach(l=>{
+    h+=`<a href="#${l.id}" data-id="${l.id}"><span>${l.icon}</span><span>${l.title}</span><span class="t">${done()[l.id]?"✅":""}</span></a>`})});
+  nav.innerHTML=h;
+}
+function progress(){
+  const n=Object.keys(done()).length;
+  $("#pfill").style.width=(n/flat.length*100)+"%";
+  $("#ptext").textContent=n+" / "+flat.length+" lessons done";
+}
+function home(){
+  let g="";MODULES.forEach(m=>{g+=`<div class="mod"><h4>${m.name}</h4>`+m.lessons.map(l=>`<a href="#${l.id}">${l.icon} ${l.title} ${done()[l.id]?"✅":""}</a>`).join("")+`</div>`});
+  const next=flat.find(l=>!done()[l.id])||flat[0];
+  main.innerHTML=`<div class="card"><div class="kicker">Class 9 · Beginner friendly</div>
+  <h2>Welcome to Computer Science! 👋</h2>
+  <p class="big">This course explains computers in <b>simple English</b>. No earlier knowledge is needed. You will learn how computers work, how the internet works, how to stay safe, and how to write your own programs in <b>Python</b>.</p>
+  <div class="row"><a class="btn" href="#${next.id}" style="text-decoration:none">${Object.keys(done()).length?"Continue learning ➜":"Start Lesson 1 ➜"}</a></div></div>
+  <div class="card"><h3 style="margin-top:0">How to learn from each lesson</h3>
+  <ol><li><b>Read</b> the lesson (10 minutes).</li><li><b>Run the code boxes</b> - then change something and run again.</li><li><b>Take the quiz</b> at the bottom.</li><li>Press <b>Mark lesson done</b>.</li></ol>
+  <div class="tip">🔑 The secret of coding: <b>type it yourself, make mistakes, fix them</b>. Mistakes are how everyone learns.</div></div>
+  <div class="card"><h3 style="margin-top:0">Suggested 4-week plan (30-45 min a day)</h3>
+  <table><tr><th>Week</th><th>Lessons</th></tr>
+  <tr><td>Week 1</td><td>Part 1 (computers, binary, data, OS) and Part 2 (internet, safety)</td></tr>
+  <tr><td>Week 2</td><td>Algorithms + Python: print, variables, input, if/else</td></tr>
+  <tr><td>Week 3</td><td>Loops, lists, functions, dictionaries</td></tr>
+  <tr><td>Week 4</td><td>Sorting, logic gates, HTML/CSS, AI basics, projects</td></tr></table>
+  <p style="color:var(--mute);font-size:16px"><b>For the parent:</b> sit with him for the first 2-3 lessons. Ask him to explain each idea back to you in his own words - that is the best test. Progress is saved in this browser.</p></div>
+  <div class="card"><h3 style="margin-top:0">All lessons</h3><div class="grid">${g}</div></div>`;
+}
+function lesson(l){
+  const i=flat.indexOf(l);const prev=flat[i-1],next=flat[i+1];
+  main.innerHTML=`<div class="card"><div class="kicker">${MODULES[l.mod].name} · Lesson ${i+1} of ${flat.length}</div>
+  <h2>${l.icon} ${l.title}</h2>${l.body}</div>
+  <div class="card quiz"><h3 style="margin-top:0">📝 Quick Quiz</h3><div id="qz"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="doneBtn"></button><span id="score" style="color:var(--mute)"></span></div></div>
+  <div class="pager">${prev?`<a class="btn alt" style="text-decoration:none" href="#${prev.id}">⬅ ${prev.title}</a>`:"<span></span>"}${next?`<a class="btn" style="text-decoration:none" href="#${next.id}">${next.title} ➜</a>`:"<span></span>"}</div>`;
+  enhanceTry();enhanceWidgets();buildQuiz(l);
+  const b=$("#doneBtn");const setB=()=>{b.textContent=done()[l.id]?"✅ Lesson done (click to undo)":"Mark lesson done";};setB();
+  b.onclick=()=>{if(done()[l.id])delete done()[l.id];else done()[l.id]=1;save();setB();buildNav();setActive(l.id);progress()};
+}
+function buildQuiz(l){
+  const box=$("#qz");let right=0,answered=0;
+  l.quiz.forEach((q,qi)=>{
+    const d=document.createElement("div");d.className="q";
+    d.innerHTML=`<b>${qi+1}. ${esc(q[0])}</b>`+q[1].map((o,oi)=>`<label><input type="radio" name="q${qi}" value="${oi}"> ${esc(o)}</label>`).join("")+`<div class="why"></div>`;
+    d.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{
+      if(d.dataset.a)return;d.dataset.a=1;answered++;
+      const v=+inp.value;const labs=d.querySelectorAll("label");
+      labs[q[2]].classList.add("right");
+      if(v===q[2]){right++;d.querySelector(".why").textContent="✔ Correct! "+q[3]}
+      else{labs[v].classList.add("wrong");d.querySelector(".why").textContent="✘ Not quite. "+q[3]}
+      d.querySelectorAll("input").forEach(x=>x.disabled=true);
+      if(answered===l.quiz.length){$("#score").textContent="Score: "+right+" / "+answered+(right===answered?" 🌟 Perfect!":"")}
+    });
+    box.appendChild(d);
+  });
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+/* ---------- Python runner (Pyodide) ---------- */
+let pyP=null;
+function loadPy(){
+  if(!pyP)pyP=new Promise((res,rej)=>{
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+    s.onload=()=>loadPyodide().then(res,rej);
+    s.onerror=()=>rej(new Error("Could not download Python. Check the internet and reload."));
+    document.head.appendChild(s);
+  });
+  return pyP;
+}
+function enhanceTry(){
+  document.querySelectorAll("pre.try").forEach(pre=>{
+    const code=pre.textContent.replace(/\n+$/,"");
+    const w=document.createElement("div");w.className="try";
+    const needsIn=/input\(/.test(code);
+    w.innerHTML=`<div class="bar"><span>🐍 Python - edit and run</span><span class="row"><button class="btn alt rs">Reset</button><button class="btn run">▶ Run</button></span></div><textarea spellcheck="false"></textarea>${needsIn?`<input class="inp" placeholder="Input for input() - one answer per line, use ; between answers (example: 10;20)">`:""}<pre class="out">Output will appear here...</pre>`;
+    const ta=w.querySelector("textarea");ta.value=code;ta.rows=Math.max(4,code.split("\n").length+1);
+    ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const s=ta.selectionStart;ta.setRangeText("    ",s,ta.selectionEnd,"end")}});
+    const out=w.querySelector(".out"),run=w.querySelector(".run");
+    w.querySelector(".rs").onclick=()=>{ta.value=code;out.textContent="Output will appear here..."};
+    run.onclick=async()=>{
+      run.disabled=true;out.textContent="Starting Python... (first time takes a few seconds)";
+      try{
+        const py=await loadPy();let o="";
+        const lines=needsIn?(w.querySelector(".inp").value||"").split(/;|\n/).map(x=>x.trim()).filter(x=>x!==""):[];
+        py.setStdout({batched:s=>{o+=s+"\n"}});py.setStderr({batched:s=>{o+=s+"\n"}});
+        py.setStdin({stdin:()=>lines.length?lines.shift():""});
+        try{await py.runPythonAsync(ta.value)}catch(e){const m=String(e.message||e).trim().split("\n");o+="\n❌ Error: "+m.slice(-1)[0]+"\n(Read the message, find the mistake, fix it, run again.)"}
+        out.textContent=o||"(Program ran. It did not print anything.)";
+      }catch(e){out.textContent="❌ "+e.message}
+      run.disabled=false;
+    };
+    pre.replaceWith(w);
+  });
+}
+
+/* ---------- widgets ---------- */
+function enhanceWidgets(){
+  document.querySelectorAll("[data-widget]").forEach(el=>{
+    const k=el.dataset.widget;
+    if(k==="bits")bitsW(el);else if(k==="sort")sortW(el);else if(k==="gates")gatesW(el);else if(k==="html")htmlW(el);
+  });
+}
+function bitsW(el){
+  const vals=[128,64,32,16,8,4,2,1];let st=[0,0,0,0,0,0,0,0];
+  el.innerHTML=`<div class="bits"></div><div class="big" id="bres"></div><div class="row" style="margin-top:8px"><label>Type a number (0-255): <input id="bin" type="number" min="0" max="255" style="font-size:18px;width:90px;padding:4px"></label><button class="btn alt" id="bclr">Clear</button></div>`;
+  const wrap=el.querySelector(".bits");
+  const draw=()=>{wrap.innerHTML=vals.map((v,i)=>`<div class="bit"><button class="${st[i]?"on":""}" data-i="${i}">${st[i]}</button><small>${v}</small></div>`).join("");
+    const n=st.reduce((a,b,i)=>a+b*vals[i],0);
+    el.querySelector("#bres").innerHTML=`Binary <b>${st.join("")}</b> = <b>${n}</b>`;
+    wrap.querySelectorAll("button").forEach(b=>b.onclick=()=>{st[+b.dataset.i]^=1;draw()})};
+  el.querySelector("#bin").oninput=e=>{let n=Math.max(0,Math.min(255,+e.target.value||0));st=vals.map(v=>{if(n>=v){n-=v;return 1}return 0});draw()};
+  el.querySelector("#bclr").onclick=()=>{st=st.map(()=>0);draw()};
+  draw();
+}
+function sortW(el){
+  let arr=[],busy=false;
+  el.innerHTML=`<div class="bars"></div><div class="row"><button class="btn alt" id="sh">🔀 Shuffle</button><button class="btn" id="bb">Bubble sort</button><button class="btn" id="ss">Selection sort</button><span id="sinfo" style="color:var(--mute)"></span></div>`;
+  const bars=el.querySelector(".bars"),info=el.querySelector("#sinfo");
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const draw=(a=[],d=[])=>{bars.innerHTML=arr.map((v,i)=>`<div class="${a.includes(i)?"a":""} ${d.includes(i)?"d":""}" style="height:${v*1.7}px">${v}</div>`).join("")};
+  const shuffle=()=>{if(busy)return;arr=Array.from({length:10},()=>5+Math.floor(Math.random()*95));info.textContent="";draw()};
+  const ld=()=>document.body.contains(el);
+  el.querySelector("#sh").onclick=shuffle;
+  el.querySelector("#bb").onclick=async()=>{if(busy)return;busy=true;let sw=0;
+    for(let i=0;i<arr.length-1&&ld();i++)for(let j=0;j<arr.length-1-i&&ld();j++){draw([j,j+1]);await sleep(160);if(arr[j]>arr[j+1]){[arr[j],arr[j+1]]=[arr[j+1],arr[j]];sw++;draw([j,j+1]);await sleep(120)}}
+    draw([],arr.map((_,i)=>i));info.textContent="Sorted with "+sw+" swaps!";busy=false};
+  el.querySelector("#ss").onclick=async()=>{if(busy)return;busy=true;let sw=0;
+    for(let i=0;i<arr.length-1&&ld();i++){let m=i;for(let j=i+1;j<arr.length&&ld();j++){draw([m,j]);await sleep(130);if(arr[j]<arr[m])m=j}
+      if(m!==i){[arr[i],arr[m]]=[arr[m],arr[i]];sw++}draw([i],[]);await sleep(120)}
+    draw([],arr.map((_,i)=>i));info.textContent="Sorted with "+sw+" swaps!";busy=false};
+  shuffle();
+}
+function gatesW(el){
+  let A=0,B=0;
+  el.innerHTML=`<div class="row"><button class="btn alt" id="ga"></button><button class="btn alt" id="gb"></button></div><div class="gate"></div>`;
+  const g=el.querySelector(".gate");
+  const draw=()=>{el.querySelector("#ga").textContent="Input A = "+A+" (click)";el.querySelector("#gb").textContent="Input B = "+B+" (click)";
+    const r=[["AND",A&B],["OR",A|B],["XOR",A^B],["NAND",1-(A&B)],["NOT A",1-A]];
+    g.innerHTML=r.map(x=>`<div><b>${x[0]}</b><br><span class="lamp ${x[1]?"on":""}"></span> ${x[1]}</div>`).join("")};
+  el.querySelector("#ga").onclick=()=>{A^=1;draw()};el.querySelector("#gb").onclick=()=>{B^=1;draw()};draw();
+}
+function htmlW(el){
+  const start=`<h1 style="color:purple">My First Page</h1>
+<p>Hello! I am learning <b>HTML</b>.</p>
+<ul>
+  <li>Cricket</li>
+  <li>Computers</li>
+</ul>
+<style>
+  body { font-family: sans-serif; background: #fff8e1; padding: 10px; }
+  p { font-size: 20px; color: darkblue; }
+</style>`;
+  el.innerHTML=`<div class="try"><div class="bar"><span>🌍 HTML + CSS - edit and see live</span></div><textarea spellcheck="false" rows="12"></textarea><iframe class="live" sandbox title="Live preview"></iframe></div>`;
+  const ta=el.querySelector("textarea"),fr=el.querySelector("iframe");ta.value=start;
+  const up=()=>{fr.srcdoc=ta.value};ta.oninput=up;up();
+}
+
+/* ---------- routing ---------- */
+function setActive(id){nav.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===id))}
+function route(){
+  const id=(location.hash||"#home").slice(1);
+  const l=flat.find(x=>x.id===id);
+  if(l)lesson(l);else home();
+  setActive(l?l.id:"home");nav.classList.remove("open");
+  const mc=document.getElementById("main");window.scrollTo(0,0);
+}
+$("#menuBtn").onclick=()=>nav.classList.toggle("open");
+window.addEventListener("hashchange",route);
+buildNav();progress();route();
+</script>
+</body>
+</html>
