@@ -720,6 +720,123 @@ quiz:[["Which Python module helps pick random numbers?",["math","random","time",
 ];
 </script>
 <script>
+/* ---------- extra: doubts, practice, help ---------- */
+const FAQ={
+"what-is-computer":[["Is a phone really a computer?","Yes. It takes input (touch), processes it (CPU), gives output (screen) and stores data. Only the shape is different."],["RAM and storage - what is the difference?","RAM is your study table: fast, but it is cleared when power goes off. Storage is your cupboard: it keeps things for ever. Open apps sit on the table, saved files sit in the cupboard."],["Why do we need both hardware and software?","Hardware is the body, software is the mind. Hardware without software does nothing. Software without hardware has nowhere to run."]],
+"binary":[["Why do we count from the right?","Same as normal numbers: the right-most place is the smallest (1). Each step to the left doubles: 1, 2, 4, 8, 16..."],["How do I change a number to binary by hand?","Keep dividing by 2 and note the remainders. Read them from bottom to top. Example 13: 13/2 = 6 r1, 6/2 = 3 r0, 3/2 = 1 r1, 1/2 = 0 r1. Read upwards: 1101. Check it with the switches above."],["Why not use digits 0 to 9 like us?","A switch that is only ON or OFF is cheap, fast and very reliable. Ten different levels would cause mistakes."]],
+"storing-data":[["Why is A = 65 and not 1?","The people who made ASCII kept the first numbers for symbols and control codes. You only need to know: every letter has a number."],["What is a pixel?","The smallest dot of a picture on a screen. A phone photo has millions of them."],["Why is a movie bigger than a song?","A movie has many pictures every second plus sound. More numbers to store."]],
+"operating-system":[["Is Chrome an operating system?","No. Chrome is an app that runs on top of the OS (Windows or Android)."],["What happens when I delete a file?","It goes to the Recycle Bin first. After you empty the bin it is gone. So keep a backup of important files."],["Which is better, Windows or Linux?","Neither. They suit different jobs. Windows is common on home PCs, Linux runs most servers, and Android (built on Linux) runs most phones."]],
+"internet":[["Are internet and Wi-Fi the same?","No. Wi-Fi only connects your device to the router without wires. The internet is the big network of networks beyond it."],["What is an IP address?","The number address of a device on a network. Like a house number, so data knows where to go."],["Why is my internet slow sometimes?","Many people share the same line, the Wi-Fi signal is weak, you are far from the router, or the server is busy."]],
+"cyber-safety":[["How do I check if a link is real?","Read the full address. Fake sites use spelling tricks like g00gle.com. If in doubt do not click - open the official app or website yourself."],["Can I use one password everywhere?","No. If one site leaks it, thieves try it on all your other accounts."],["What if I already shared my OTP or password?","Tell your parents at once, change the password and call 1930 if money is involved. Do not hide it. Being quick saves the day."]],
+"algorithms":[["Algorithm and program - what is the difference?","An algorithm is the idea (steps), in any language, even English. A program is that idea written in a programming language so a computer can run it."],["I do not know how to start a problem.","Solve a tiny example by hand first. Write what you did, step by step. Those steps are your algorithm."],["Why does the order of steps matter?","The computer does exactly what you say, in that order. Milk before boiling the water gives a different result."]],
+"py-first":[["I got SyntaxError. What is that?","Python could not understand a line. Usually a missing quote, bracket or colon. Look at the line number in the message and check that line and the one above it."],["Why does Print (capital P) fail?","Python is case-sensitive. print and Print are two different names."],["Why does print(2+3) show 5 but print('2+3') shows 2+3?","Quotes make it plain text, so Python just shows it. Without quotes, Python does the maths."]],
+"py-variables":[["What does = mean?","Store the value on the right into the name on the left. It is not maths equals. To compare we use ==."],["age = 14 and age = '14' - are they the same?","No. The first is a number, the second is text. You cannot do maths with text."],["Can I use any variable name?","Letters, digits and _ only. Cannot start with a digit, no spaces. Avoid names like print."]],
+"py-operators":[["Why did my sum look like 53 instead of 8?","input() gives text. '5' + '3' joins the text to '53'. Convert first: int(input())."],["Difference between / and //?","/ gives the full answer: 7/2 = 3.5. // gives only the whole part: 7//2 = 3."],["When do I use %?","To get the remainder: even or odd check (n % 2), last digit of a number (n % 10), clock problems."]],
+"py-if":[["Why two == signs?","One = stores a value. Two == asks the question 'are these equal?'."],["What is IndentationError?","Lines inside the if must be pushed in by 4 spaces, all by the same amount."],["elif or a second if?","elif runs only when the earlier checks were False. Separate ifs are all checked one by one."]],
+"py-loops":[["Why does range(5) stop at 4?","It starts at 0 and stops before 5. That is still 5 numbers. range(1, 6) gives 1 to 5."],["My program hangs!","Probably an infinite while loop. Make sure something inside the loop changes so the condition becomes False. Reload the page to recover."],["for or while?","Use for when you know how many times. Use while when you repeat until something happens."]],
+"py-lists":[["Why is the first index 0?","Index means how far from the start. The first item is 0 steps away."],["IndexError: list index out of range?","You asked for a position that does not exist. A list of 3 items has indexes 0, 1, 2."],["append or insert?","append adds at the end. insert(position, item) adds at a place you choose."]],
+"py-functions":[["print or return?","print shows on the screen. return gives the value back so you can store it or use it later."],["What are parameters?","Names for the inputs of a function, like blanks in a form."],["My function does nothing.","def only makes the function. You must call it: greet()."]],
+"py-dict":[["List or dictionary - which one?","List when order and position matter. Dictionary when you want to find things by a name (key)."],["What is KeyError?","That key does not exist. Check the spelling or use d.get(key, default)."],["Why learn stack and queue?","They are rules for order. Stack: undo and Back button. Queue: ticket line, print jobs."]],
+"sorting":[["Python has sort(). Why learn bubble sort?","To train your brain how sorting thinks. In real work, use the built-in sort()."],["Why must the list be sorted for binary search?","We throw away half by comparing with the middle. That works only if the numbers are in order."],["Which search is faster?","Binary search on sorted data is far faster than linear search on a big list."]],
+"logic-gates":[["Where are gates used in real life?","Every CPU, calculator and phone chip is made of billions of gates."],["AND vs OR?","AND needs both inputs to be 1. OR needs at least one."],["What is XOR?","Output is 1 only when the two inputs are different."]],
+"html-css":[["Do I need special software?","No. Notepad is enough. Save the file as me.html and open it in the browser."],["My tag does not close.","Most tags need a closing tag with a slash, like </p>."],["HTML or CSS?","HTML = what is on the page. CSS = how it looks."]],
+"ai-basics":[["Does AI really think?","No. It finds patterns in a huge amount of data and predicts. It does not understand like a human."],["Can I trust AI answers?","Check important facts with your textbook or teacher. AI can sound sure and still be wrong."],["Will AI take all jobs?","It will change jobs. People who understand computers and AI will have more choices. That is why you are learning this."]],
+"projects":[["I do not know where to begin.","Break the project into tiny steps. Get one small part working, then add the next."],["My code shows an error.","Read the last line of the error. It tells the kind of error and the line number. Fix one error at a time."],["What should I learn next?","Install Python and Thonny on your PC, repeat the projects with your own changes, then try HTML and JavaScript."]]
+};
+const CHAL={
+"py-first":[
+{t:"Print two lines: your name on the first line and <b>I love Python</b> on the second.",s:"# write your code here\n",h:"Use two print() lines, one under the other.",a:'print("Aman")\nprint("I love Python")',x:'assert len(OUT.strip().splitlines())>=2, "Print at least two lines"\nassert "i love python" in OUT.lower(), "The second line should say: I love Python"'},
+{t:"Print exactly <b>10 stars</b> in one line (<code>**********</code>) using multiplication, not by typing all 10.",s:"# write your code here\n",h:"print(\"*\" * 10)",a:'print("*" * 10)',x:'assert OUT.strip()=="*"*10, "The output must be exactly 10 stars"'}],
+"py-variables":[
+{t:"Make variables <code>length = 8</code> and <code>width = 5</code>. Then make <code>area</code> = length times width.",s:"# write your code here\n",h:"area = length * width",a:"length = 8\nwidth = 5\narea = length * width",x:'assert length==8 and width==5, "length must be 8 and width must be 5"\nassert area==40, "area should be 40"'},
+{t:"<code>a</code> is 10 and <code>b</code> is 20. <b>Swap</b> them so that a becomes 20 and b becomes 10.",s:"a = 10\nb = 20\n# swap here\n",h:"Use a third variable: temp = a, then a = b, then b = temp.",a:"a = 10\nb = 20\ntemp = a\na = b\nb = temp",x:'assert a==20 and b==10, "After swapping a should be 20 and b should be 10"'}],
+"py-operators":[
+{t:"<code>minutes = 135</code>. Make <code>hours</code> (whole hours) and <code>mins</code> (left-over minutes) using <code>//</code> and <code>%</code>.",s:"minutes = 135\n",h:"hours = minutes // 60 and mins = minutes % 60",a:"minutes = 135\nhours = minutes // 60\nmins = minutes % 60",x:'assert hours==2, "hours should be 2"\nassert mins==15, "mins should be 15"'},
+{t:"<code>c = 37</code> is body temperature in Celsius. Make <code>f</code> in Fahrenheit using <code>f = c * 9/5 + 32</code>.",s:"c = 37\n",h:"Just write the formula as given.",a:"c = 37\nf = c * 9/5 + 32",x:'assert abs(f-98.6)<0.01, "f should be 98.6"'}],
+"py-if":[
+{t:"Write a function <code>sign(n)</code> that returns <code>\"Positive\"</code>, <code>\"Negative\"</code> or <code>\"Zero\"</code>.",s:"def sign(n):\n    # write here\n    pass\n",h:"Use if n > 0, elif n < 0, else.",a:'def sign(n):\n    if n > 0:\n        return "Positive"\n    elif n < 0:\n        return "Negative"\n    else:\n        return "Zero"',x:'assert sign(5)=="Positive", "sign(5) should be Positive"\nassert sign(-3)=="Negative", "sign(-3) should be Negative"\nassert sign(0)=="Zero", "sign(0) should be Zero"'},
+{t:"Write <code>is_leap(year)</code> that returns <code>True</code> for a leap year. Rule: divisible by 4, but not by 100 unless also divisible by 400.",s:"def is_leap(year):\n    # write here\n    pass\n",h:"return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)",a:"def is_leap(year):\n    return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)",x:'assert is_leap(2024)==True, "2024 is a leap year"\nassert is_leap(2023)==False, "2023 is not a leap year"\nassert is_leap(1900)==False, "1900 is not a leap year"\nassert is_leap(2000)==True, "2000 is a leap year"'}],
+"py-loops":[
+{t:"Using a loop, add all <b>even</b> numbers from 1 to 50 and keep the answer in <code>total</code>.",s:"total = 0\n# write the loop here\n",h:"for i in range(1, 51): if i % 2 == 0: total = total + i",a:"total = 0\nfor i in range(1, 51):\n    if i % 2 == 0:\n        total = total + i",x:'assert total==650, "total should be 650"'},
+{t:"Write <code>factorial(n)</code>. Example: factorial(5) = 5 x 4 x 3 x 2 x 1 = 120. factorial(0) is 1.",s:"def factorial(n):\n    # write here\n    pass\n",h:"Start result = 1, then multiply by every number from 1 to n.",a:"def factorial(n):\n    result = 1\n    for i in range(1, n + 1):\n        result = result * i\n    return result",x:'assert factorial(5)==120, "factorial(5) should be 120"\nassert factorial(0)==1, "factorial(0) should be 1"\nassert factorial(3)==6, "factorial(3) should be 6"'}],
+"py-lists":[
+{t:"<code>marks = [70, 80, 90, 60]</code>. Make <code>average</code> using sum() and len().",s:"marks = [70, 80, 90, 60]\n",h:"average = sum(marks) / len(marks)",a:"marks = [70, 80, 90, 60]\naverage = sum(marks) / len(marks)",x:'assert average==75, "average should be 75"'},
+{t:"Write <code>count_vowels(word)</code> that returns how many vowels (a, e, i, o, u) are in the word.",s:"def count_vowels(word):\n    # write here\n    pass\n",h:"Loop over every letter and check: if letter in \"aeiou\".",a:'def count_vowels(word):\n    count = 0\n    for letter in word.lower():\n        if letter in "aeiou":\n            count = count + 1\n    return count',x:'assert count_vowels("education")==5, "education has 5 vowels"\nassert count_vowels("sky")==0, "sky has 0 vowels"\nassert count_vowels("Apple")==2, "Apple has 2 vowels"'}],
+"py-functions":[
+{t:"Write <code>area_rect(l, w)</code> that <b>returns</b> the area of a rectangle.",s:"def area_rect(l, w):\n    # write here\n    pass\n",h:"return l * w",a:"def area_rect(l, w):\n    return l * w",x:'assert area_rect(4,5)==20, "area_rect(4,5) should be 20"\nassert area_rect(10,3)==30, "area_rect(10,3) should be 30"'},
+{t:"Write <code>maximum(a, b, c)</code> that returns the biggest of 3 numbers <b>without</b> using max().",s:"def maximum(a, b, c):\n    # write here\n    pass\n",h:"Assume a is biggest. If b is bigger, change it. Then check c.",a:"def maximum(a, b, c):\n    big = a\n    if b > big:\n        big = b\n    if c > big:\n        big = c\n    return big",x:'assert maximum(3,9,5)==9, "maximum(3,9,5) should be 9"\nassert maximum(10,2,4)==10, "maximum(10,2,4) should be 10"\nassert maximum(1,2,3)==3, "maximum(1,2,3) should be 3"'}],
+"py-dict":[
+{t:"Write <code>word_lengths(words)</code> that returns a dictionary of each word and its length. Example: ['hi','python'] gives {'hi': 2, 'python': 6}.",s:"def word_lengths(words):\n    # write here\n    pass\n",h:"Make d = {} then for w in words: d[w] = len(w). Return d.",a:"def word_lengths(words):\n    d = {}\n    for w in words:\n        d[w] = len(w)\n    return d",x:'assert word_lengths(["hi","python"])=={"hi":2,"python":6}, "Wrong dictionary"'},
+{t:"Use a <b>stack</b> to write <code>reverse_text(s)</code>: push every letter into a list with append(), then pop() them out one by one to build the reversed text.",s:"def reverse_text(s):\n    # write here\n    pass\n",h:"stack = [], loop and append each letter. Then while stack: result += stack.pop()",a:'def reverse_text(s):\n    stack = []\n    for ch in s:\n        stack.append(ch)\n    result = ""\n    while stack:\n        result = result + stack.pop()\n    return result',x:'assert reverse_text("abc")=="cba", "reverse_text(\'abc\') should be cba"\nassert reverse_text("Pune")=="enuP", "reverse_text(\'Pune\') should be enuP"'}],
+"sorting":[
+{t:"Write <code>linear_search(items, target)</code> that returns the index of the target, or <b>-1</b> if it is not in the list.",s:"def linear_search(items, target):\n    # write here\n    pass\n",h:"for i in range(len(items)): if items[i] == target: return i. After the loop return -1.",a:"def linear_search(items, target):\n    for i in range(len(items)):\n        if items[i] == target:\n            return i\n    return -1",x:'assert linear_search([4,8,15],15)==2, "15 is at index 2"\nassert linear_search([4,8,15],4)==0, "4 is at index 0"\nassert linear_search([4,8,15],99)==-1, "99 is not there, return -1"'},
+{t:"Make <code>result</code> = the marks sorted from <b>highest to lowest</b>.",s:"marks = [56, 91, 40, 78, 67]\n",h:"sorted(marks, reverse=True)",a:"marks = [56, 91, 40, 78, 67]\nresult = sorted(marks, reverse=True)",x:'assert result==[91,78,67,56,40], "result should be [91, 78, 67, 56, 40]"'}]
+};
+function tutorPrompt(l,doubt){return 'I am a Class 9 student (Maharashtra SSC board) learning computer science.\nLesson: "'+l.title+'"\nMy doubt: '+(doubt||'(write your doubt here)')+'\n\nPlease explain in very simple English with a daily-life example, in less than 8 lines. Then ask me one small question to check if I understood. Do not give a long answer.';}
+async function runChallenge(code,test){
+  const py=await loadPy();let o="";
+  py.setStdout({batched:s=>{o+=s+"\n"}});py.setStderr({batched:s=>{o+=s+"\n"}});py.setStdin({stdin:()=>""});
+  const g=py.globals.get("dict")();
+  try{await py.runPythonAsync(code,{globals:g});g.set("OUT",o);await py.runPythonAsync(test,{globals:g});return{ok:true,o}}
+  catch(e){const m=String(e.message||e).trim().split("\n").slice(-1)[0];return{ok:false,o,m}}
+  finally{try{g.destroy()}catch(e){}}
+}
+function copyText(t,btn){
+  const done=()=>{const old=btn.textContent;btn.textContent="Copied ✔";setTimeout(()=>btn.textContent=old,1500)};
+  try{navigator.clipboard.writeText(t).then(done,()=>{btn.textContent="Select the box and press Ctrl+C"})}catch(e){btn.textContent="Select the box and press Ctrl+C"}
+}
+function extraCards(l){
+  let h="";
+  if(CHAL[l.id])h+=`<div class="card"><h3 style="margin-top:0">🏋️ Practice challenges</h3><p style="color:var(--mute)">Write the code, press <b>Check</b>. If it is wrong, read the message, press <b>Hint</b>, and try again. Look at the answer only after trying at least 3 times.</p><div id="practice"></div></div>`;
+  if(FAQ[l.id])h+=`<div class="card"><h3 style="margin-top:0">❓ Common doubts</h3>`+FAQ[l.id].map(q=>`<details style="margin:8px 0"><summary style="cursor:pointer;font-weight:600">${esc(q[0])}</summary><p style="margin:8px 0 4px">${esc(q[1])}</p></details>`).join("")+`</div>`;
+  return h;
+}
+function helpCard(l){
+  return `<div class="card" id="helpcard"><h3 style="margin-top:0">🙋 Still confused? Do these in order</h3>
+  <ol><li>Read the lesson again slowly. <b>Change one thing</b> in a code box and run it to see what happens.</li><li>Open <b>Common doubts</b> above.</li><li>Write what you did not understand below. Save it in your doubt notebook and ask your dad or teacher.</li><li>Or ask an AI tutor (with a parent beside you): press <b>Make question for AI</b>, copy it, and paste it in Claude or ChatGPT.</li></ol>
+  <textarea id="dtext" rows="3" placeholder="Write your doubt here in your own words..." style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn" id="dsave">💾 Save to my doubt notebook</button><button class="btn alt" id="dai">🤖 Make question for AI</button><a class="btn alt" style="text-decoration:none" href="#my-doubts">📒 Open notebook</a></div>
+  <div id="aibox" style="display:none;margin-top:12px"><textarea id="aitext" rows="7" readonly style="width:100%;font:15px ui-monospace,monospace;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea><button class="btn alt" id="aicopy" style="margin-top:6px">📋 Copy</button> <small style="color:var(--mute)">Paste it into Claude or ChatGPT. Ask a parent to sit with you.</small></div>
+  <h3>🗣️ Teach-back: explain this lesson in your own words</h3><p style="color:var(--mute);margin-top:0">If you can explain it in 3 lines, you have understood it. Saved on this device.</p>
+  <textarea id="tb" rows="3" placeholder="Today I learned that..." style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></textarea></div>`;
+}
+function buildExtras(l){
+  const p=document.getElementById("practice");
+  if(p&&CHAL[l.id])CHAL[l.id].forEach((c,i)=>{
+    const key=l.id+"#"+i;const w=document.createElement("div");w.className="try";w.style.marginBottom="22px";
+    w.innerHTML=`<div class="bar"><span><b>Challenge ${i+1}</b> <span class="sv">${(store.sol&&store.sol[key])?"✅ solved":""}</span></span><span class="row"><button class="btn alt hb">💡 Hint</button><button class="btn alt ab">👀 Answer</button><button class="btn cb">✔ Check</button></span></div><div style="padding:12px 14px;background:var(--card)">${c.t}</div><textarea spellcheck="false"></textarea><pre class="out">Press Check to test your code.</pre>`;
+    const ta=w.querySelector("textarea");ta.value=c.s;ta.rows=Math.max(5,c.s.split("\n").length+2);
+    ta.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();ta.setRangeText("    ",ta.selectionStart,ta.selectionEnd,"end")}});
+    const out=w.querySelector(".out");let tries=0;
+    w.querySelector(".hb").onclick=()=>{out.style.color="#ffe08a";out.textContent="💡 Hint: "+c.h.replace(/<[^>]+>/g,"")};
+    w.querySelector(".ab").onclick=()=>{if(tries<2&&!confirm("Try a bit more first! Show the answer anyway?"))return;ta.value=c.a;out.style.color="#9dffb0";out.textContent="This is one correct answer. Read it, understand each line, then close the box, retype it yourself and press Check."};
+    w.querySelector(".cb").onclick=async()=>{
+      const b=w.querySelector(".cb");b.disabled=true;out.style.color="#9dffb0";out.textContent="Checking... (first time Python takes a few seconds)";tries++;
+      try{const r=await runChallenge(ta.value,c.x);
+        if(r.ok){out.style.color="#9dffb0";out.textContent="🎉 Correct! Well done.\n"+(r.o?"\nYour program printed:\n"+r.o:"");(store.sol||(store.sol={}))[key]=1;save();w.querySelector(".sv").textContent="✅ solved"}
+        else if(/^AssertionError/.test(r.m)){out.style.color="#ffb4b4";out.textContent="Not yet: "+r.m.replace(/^AssertionError:?\s*/,"")+"\nTry again - you can do it!"}
+        else{out.style.color="#ffb4b4";out.textContent="❌ "+r.m+"\n(Read the message, find the mistake and try again.)"}
+      }catch(e){out.style.color="#ffb4b4";out.textContent="❌ "+e.message}
+      b.disabled=false};
+    p.appendChild(w);
+  });
+  const dt=document.getElementById("dtext");if(!dt)return;
+  document.getElementById("dsave").onclick=()=>{const v=dt.value.trim();if(!v){dt.focus();return}(store.doubts||(store.doubts=[])).unshift({id:Date.now(),lid:l.id,lt:l.title,text:v,done:0,ts:new Date().toLocaleDateString()});save();dt.value="";const b=document.getElementById("dsave");b.textContent="Saved ✔ (see notebook)";setTimeout(()=>b.textContent="💾 Save to my doubt notebook",2000)};
+  document.getElementById("dai").onclick=()=>{document.getElementById("aitext").value=tutorPrompt(l,dt.value.trim());document.getElementById("aibox").style.display="block"};
+  document.getElementById("aicopy").onclick=e=>{const t=document.getElementById("aitext");t.select();copyText(t.value,e.target)};
+  const tb=document.getElementById("tb");tb.value=(store.tb&&store.tb[l.id])||"";tb.oninput=()=>{(store.tb||(store.tb={}))[l.id]=tb.value;save()};
+}
+function doubtsPage(){
+  const d=store.doubts||[];
+  main.innerHTML=`<div class="card"><div class="kicker">Notebook</div><h2>📒 My Doubts</h2><p class="big">Write every doubt here. Show this page to your dad or teacher. Tick <b>Solved</b> when you understand it.</p>
+  <div class="row"><button class="btn alt" id="dcopy">📋 Copy all open doubts</button></div></div>
+  <div class="card">${d.length?d.map(x=>`<div style="border-bottom:1px solid var(--line);padding:12px 0;${x.done?"opacity:.55":""}"><div style="font-size:14px;color:var(--mute)">${esc(x.ts)} · <a href="#${x.lid}">${esc(x.lt)}</a></div><div style="margin:4px 0 8px">${esc(x.text)}</div><div class="row"><button class="btn alt" data-ok="${x.id}">${x.done?"↩ Re-open":"✅ Solved"}</button><button class="btn alt" data-del="${x.id}">🗑 Delete</button></div></div>`).join(""):"<p>No doubts saved yet. When you do not understand something, write it in the <b>Still confused?</b> box at the end of any lesson.</p>"}</div>`;
+  main.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{const x=d.find(y=>y.id==b.dataset.ok);x.done=x.done?0:1;save();doubtsPage()});
+  main.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{store.doubts=d.filter(y=>y.id!=b.dataset.del);save();doubtsPage()});
+  document.getElementById("dcopy").onclick=e=>{copyText(d.filter(x=>!x.done).map((x,i)=>(i+1)+". ["+x.lt+"] "+x.text).join("\n")||"No open doubts",e.target)};
+}
+</script>
+<script>
 /* ---------- app ---------- */
 const flat=[];MODULES.forEach((m,mi)=>m.lessons.forEach(l=>{l.mod=mi;flat.push(l)}));
 let store={};
@@ -730,7 +847,7 @@ const $=s=>document.querySelector(s);
 const nav=$("#nav"),main=$("#main");
 
 function buildNav(){
-  let h=`<a href="#home" data-id="home">🏠 <span>Start here</span></a>`;
+  let h=`<a href="#home" data-id="home">🏠 <span>Start here</span></a>`;h+=`<a href="#my-doubts" data-id="my-doubts">📒 <span>My Doubts</span></a>`;
   MODULES.forEach(m=>{h+=`<h4>${m.name}</h4>`;m.lessons.forEach(l=>{
     h+=`<a href="#${l.id}" data-id="${l.id}"><span>${l.icon}</span><span>${l.title}</span><span class="t">${done()[l.id]?"✅":""}</span></a>`})});
   nav.innerHTML=h;
@@ -762,11 +879,11 @@ function home(){
 function lesson(l){
   const i=flat.indexOf(l);const prev=flat[i-1],next=flat[i+1];
   main.innerHTML=`<div class="card"><div class="kicker">${MODULES[l.mod].name} · Lesson ${i+1} of ${flat.length}</div>
-  <h2>${l.icon} ${l.title}</h2>${l.body}</div>
+  <h2>${l.icon} ${l.title}</h2>${l.body}</div>${extraCards(l)}
   <div class="card quiz"><h3 style="margin-top:0">📝 Quick Quiz</h3><div id="qz"></div>
-  <div class="row" style="margin-top:14px"><button class="btn" id="doneBtn"></button><span id="score" style="color:var(--mute)"></span></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="doneBtn"></button><span id="score" style="color:var(--mute)"></span></div></div>${helpCard(l)}
   <div class="pager">${prev?`<a class="btn alt" style="text-decoration:none" href="#${prev.id}">⬅ ${prev.title}</a>`:"<span></span>"}${next?`<a class="btn" style="text-decoration:none" href="#${next.id}">${next.title} ➜</a>`:"<span></span>"}</div>`;
-  enhanceTry();enhanceWidgets();buildQuiz(l);
+  enhanceTry();enhanceWidgets();buildQuiz(l);buildExtras(l);
   const b=$("#doneBtn");const setB=()=>{b.textContent=done()[l.id]?"✅ Lesson done (click to undo)":"Mark lesson done";};setB();
   b.onclick=()=>{if(done()[l.id])delete done()[l.id];else done()[l.id]=1;save();setB();buildNav();setActive(l.id);progress()};
 }
@@ -894,8 +1011,8 @@ function setActive(id){nav.querySelectorAll("a").forEach(a=>a.classList.toggle("
 function route(){
   const id=(location.hash||"#home").slice(1);
   const l=flat.find(x=>x.id===id);
-  if(l)lesson(l);else home();
-  setActive(l?l.id:"home");nav.classList.remove("open");
+  if(l)lesson(l);else if(id==="my-doubts")doubtsPage();else home();
+  setActive(l?l.id:(id==="my-doubts"?"my-doubts":"home"));nav.classList.remove("open");
   const mc=document.getElementById("main");window.scrollTo(0,0);
 }
 $("#menuBtn").onclick=()=>nav.classList.toggle("open");
